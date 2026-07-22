@@ -1,0 +1,10 @@
+node_modules
+dist
+*.local
+.DS_Store
+.vite
+npm-debug.log*
+
+# transient scratch dirs (safe to remove)
+dist_old_*/
+node_modules_old_*/
