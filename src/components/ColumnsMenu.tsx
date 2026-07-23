@@ -51,18 +51,18 @@ function SortableRow({
     <div
       ref={setNodeRef}
       style={style}
-      className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-50 bg-white"
+      className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-stone-50 bg-white"
     >
       <button
         {...attributes}
         {...listeners}
         aria-label={`Drag to reorder ${def.label}`}
         title="Drag to reorder"
-        className="text-slate-300 hover:text-slate-600 cursor-grab active:cursor-grabbing rounded"
+        className="text-stone-300 hover:text-stone-600 cursor-grab active:cursor-grabbing rounded"
       >
         <Icon.Grip />
       </button>
-      <span className={`text-sm flex-1 ${col.visible ? 'text-slate-700' : 'text-slate-400'}`}>
+      <span className={`text-sm flex-1 ${col.visible ? 'text-stone-700' : 'text-stone-400'}`}>
         {def.label}
       </span>
       {def.canHide ? (
@@ -70,12 +70,12 @@ function SortableRow({
           onClick={() => onToggle(col.id)}
           aria-label={col.visible ? `Hide ${def.label} column` : `Show ${def.label} column`}
           title={col.visible ? 'Hide column' : 'Show column'}
-          className={col.visible ? 'text-green-600' : 'text-slate-300 hover:text-slate-500'}
+          className={col.visible ? 'text-green-600' : 'text-stone-300 hover:text-stone-500'}
         >
           {col.visible ? <Icon.Eye /> : <Icon.EyeOff />}
         </button>
       ) : (
-        <span className="text-[10px] text-slate-300 uppercase tracking-wide">fixed</span>
+        <span className="text-[10px] text-stone-300 uppercase tracking-wide">fixed</span>
       )}
     </div>
   )
@@ -106,7 +106,7 @@ export function ColumnsMenu({ columns, onToggle, onReorder, onReset }: ColumnsMe
         aria-haspopup="true"
         aria-expanded={open}
         title="Reorder, show or hide table columns"
-        className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg px-2.5 py-2 hover:border-slate-300 transition-colors"
+        className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-600 bg-white border border-stone-200 rounded-lg px-2.5 py-2 hover:border-stone-300 transition-colors"
       >
         <Icon.Columns />
         Columns
@@ -115,10 +115,10 @@ export function ColumnsMenu({ columns, onToggle, onReorder, onReset }: ColumnsMe
       {open && (
         <>
           <div className="fixed inset-0 z-20" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 mt-1.5 w-60 bg-white border border-slate-200 rounded-xl shadow-lg z-30 p-1.5">
+          <div className="absolute right-0 mt-1.5 w-60 bg-white border border-stone-200 rounded-xl shadow-lg z-30 p-1.5">
             <div className="px-2 pt-1.5 pb-1">
-              <p className="text-[11px] text-slate-400 font-medium uppercase tracking-wider">Columns</p>
-              <p className="text-[11px] text-slate-400 mt-0.5 leading-snug">
+              <p className="text-[11px] text-stone-400 font-medium uppercase tracking-wider">Columns</p>
+              <p className="text-[11px] text-stone-400 mt-0.5 leading-snug">
                 Drag to reorder · toggle to show or hide. Saved automatically.
               </p>
             </div>
@@ -129,10 +129,10 @@ export function ColumnsMenu({ columns, onToggle, onReorder, onReset }: ColumnsMe
                 ))}
               </SortableContext>
             </DndContext>
-            <div className="border-t border-slate-100 mt-1 pt-1">
+            <div className="border-t border-stone-100 mt-1 pt-1">
               <button
                 onClick={onReset}
-                className="w-full text-left px-2 py-1.5 rounded-lg text-xs text-slate-500 hover:bg-slate-50 transition-colors"
+                className="w-full text-left px-2 py-1.5 rounded-lg text-xs text-stone-500 hover:bg-stone-50 transition-colors"
               >
                 Reset to default
               </button>

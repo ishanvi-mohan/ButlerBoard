@@ -32,13 +32,13 @@ export function FilterBar({ filters, onChange, onClear, count, trailing }: Filte
     filters.priority !== 'All'
 
   const selectClass =
-    'bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs font-medium text-slate-600 focus:outline-none focus:border-green-500 transition-colors'
+    'shrink-0 bg-white border border-stone-200 rounded-full px-3 py-2 text-xs font-medium text-stone-600 focus:outline-none focus:border-green-600 transition-colors'
 
   return (
-    <div className="flex items-center gap-3 mb-4 flex-wrap">
+    <div className="flex items-center gap-3 mb-4 min-w-0">
       {/* Search */}
-      <div className="relative flex-1 min-w-[200px] max-w-xs">
-        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+      <div className="relative flex-1 min-w-0 max-w-xs">
+        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none">
           <Icon.Search />
         </span>
         <input
@@ -47,14 +47,14 @@ export function FilterBar({ filters, onChange, onClear, count, trailing }: Filte
           placeholder="Search tickets, properties…"
           value={filters.search}
           onChange={(e) => onChange('search', e.target.value)}
-          className="w-full pl-9 pr-8 py-2 bg-white border border-slate-200 rounded-lg text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-green-500 transition-colors"
+          className="w-full pl-9 pr-8 py-2 bg-white border border-stone-200 rounded-full text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:border-green-600 transition-colors"
         />
         {filters.search && (
           <button
             onClick={() => onChange('search', '')}
             aria-label="Clear search"
             title="Clear search"
-            className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 transition-colors p-0.5 rounded"
+            className="absolute right-2 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 transition-colors p-0.5 rounded"
           >
             <Icon.X />
           </button>
@@ -62,12 +62,12 @@ export function FilterBar({ filters, onChange, onClear, count, trailing }: Filte
       </div>
 
       {/* Status pill group */}
-      <div className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg px-1 py-1">
+      <div className="flex items-center gap-1 bg-white border border-stone-200 rounded-full px-1 py-1 shrink-0">
         {(['All', ...ALL_STATUSES] as const).map((s) => (
           <button
             key={s}
             onClick={() => onChange('status', s)}
-            className="px-2.5 py-1 rounded-md text-xs font-medium transition-all"
+            className="px-3 py-1 rounded-full text-xs font-medium transition-all"
             style={filters.status === s ? { background: BRAND.green, color: 'white' } : { color: '#64748b' }}
           >
             {s}
@@ -102,13 +102,13 @@ export function FilterBar({ filters, onChange, onClear, count, trailing }: Filte
       </select>
 
       {/* Sort */}
-      <div className="flex items-center gap-1.5 ml-auto text-xs text-slate-500">
+      <div className="flex items-center gap-1.5 ml-auto text-xs text-stone-500 shrink-0">
         <Icon.Sort />
         <select
           aria-label="Sort tickets"
           value={filters.sort}
           onChange={(e) => onChange('sort', e.target.value as SortKey)}
-          className="bg-transparent text-xs text-slate-600 font-medium focus:outline-none"
+          className="bg-transparent text-xs text-stone-600 font-medium focus:outline-none"
         >
           <option value="created">Newest</option>
           <option value="updated">Recently Updated</option>
@@ -116,19 +116,21 @@ export function FilterBar({ filters, onChange, onClear, count, trailing }: Filte
         </select>
       </div>
 
-      {isDirty && (
-        <button
-          onClick={onClear}
-          className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-slate-800 transition-colors"
-        >
-          <Icon.X />
-          Clear
-        </button>
-      )}
+      <button
+        onClick={onClear}
+        aria-hidden={!isDirty}
+        tabIndex={isDirty ? 0 : -1}
+        className={`inline-flex items-center gap-1 text-xs font-medium text-stone-500 hover:text-stone-800 transition-colors shrink-0 ${
+          isDirty ? '' : 'invisible pointer-events-none'
+        }`}
+      >
+        <Icon.X />
+        Clear
+      </button>
 
-      {trailing}
+      <span className="shrink-0">{trailing}</span>
 
-      <span className="text-xs text-slate-400 tabular-nums">{count} tickets</span>
+      <span className="text-xs text-stone-400 tabular-nums shrink-0">{count} tickets</span>
     </div>
   )
 }

@@ -125,7 +125,7 @@ export default function App() {
               />
               {/* Overlay from the right below lg; in-flow side panel at lg+. */}
               <div className="fixed inset-y-0 right-0 z-50 flex lg:static lg:z-auto">
-                <TicketDetail ticket={selected} onClose={() => setSelected(null)} />
+                <TicketDetail ticket={selected} allTickets={tickets} onClose={() => setSelected(null)} />
               </div>
             </>
           )}
@@ -140,8 +140,8 @@ export default function App() {
 // ─── Loading / error states ──────────────────────────────────────────────────
 function LoadingState() {
   return (
-    <div className="flex-1 flex flex-col items-center justify-center text-slate-400 gap-3">
-      <div className="w-6 h-6 border-2 border-slate-200 border-t-slate-400 rounded-full animate-spin" />
+    <div className="flex-1 flex flex-col items-center justify-center text-stone-400 gap-3">
+      <div className="w-6 h-6 border-2 border-stone-200 border-t-stone-400 rounded-full animate-spin" />
       <p className="text-sm">Loading tickets…</p>
     </div>
   )
@@ -150,10 +150,10 @@ function LoadingState() {
 function ErrorState({ message, onRetry }: { message: string; onRetry: () => void }) {
   return (
     <div className="flex-1 flex flex-col items-center justify-center text-center gap-3 px-6">
-      <p className="text-sm text-slate-700 font-medium max-w-md">{message}</p>
+      <p className="text-sm text-stone-700 font-medium max-w-md">{message}</p>
       <button
         onClick={onRetry}
-        className="text-sm font-medium text-white rounded-lg px-4 py-2"
+        className="text-sm font-semibold text-white rounded-full px-5 py-2"
         style={{ background: BRAND.green }}
       >
         Retry

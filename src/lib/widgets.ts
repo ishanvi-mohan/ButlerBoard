@@ -8,7 +8,8 @@ export type WidgetId =
   | 'stat-inprogress'
   | 'stat-resolved'
   | 'stat-critical'
-  | 'sla-risk'
+  | 'sla-triage'
+  | 'recurring'
   | 'by-category'
   | 'by-property'
   | 'recent'
@@ -26,8 +27,9 @@ export const WIDGETS: WidgetDef[] = [
   { id: 'stat-inprogress', title: 'In Progress', span: 1, defaultVisible: true },
   { id: 'stat-resolved', title: 'Resolved', span: 1, defaultVisible: true },
   { id: 'stat-critical', title: 'Critical', span: 1, defaultVisible: true },
-  { id: 'sla-risk', title: 'SLA at Risk', span: 2, defaultVisible: true },
-  { id: 'recent', title: 'Recently Updated', span: 2, defaultVisible: true },
+  { id: 'sla-triage', title: 'SLA Triage', span: 2, defaultVisible: true },
+  { id: 'recurring', title: 'Recurring Hotspots', span: 2, defaultVisible: true },
+  { id: 'recent', title: 'Recently Updated', span: 2, defaultVisible: false },
   { id: 'by-category', title: 'By Category', span: 2, defaultVisible: false },
   { id: 'by-property', title: 'By Property', span: 2, defaultVisible: false },
 ]

@@ -24,16 +24,16 @@ export function Sidebar({ activeNav, ticketCount }: SidebarProps) {
         <div className="flex items-center gap-2.5">
           <div
             className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0"
-            style={{ background: BRAND.green }}
+            style={{ background: BRAND.coral }}
           >
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <svg width="15" height="15" viewBox="0 0 14 14" fill="none">
               <path d="M3 7c0-2.2 1.8-4 4-4s4 1.8 4 4-1.8 4-4 4" stroke="white" strokeWidth="1.6" strokeLinecap="round" />
               <circle cx="7" cy="7" r="1.5" fill="white" />
             </svg>
           </div>
           <div>
-            <p className="text-white font-semibold text-sm leading-none tracking-tight">Butler</p>
-            <p className="text-white/40 text-[10px] mt-0.5 tracking-wide">Asia Operations</p>
+            <p className="font-display text-white font-bold text-[15px] leading-none tracking-tight">Butler</p>
+            <p className="text-white/40 text-[10px] mt-1 tracking-[0.12em] uppercase font-mono">Asia Operations</p>
           </div>
         </div>
       </div>
@@ -50,7 +50,7 @@ export function Sidebar({ activeNav, ticketCount }: SidebarProps) {
               className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-left transition-all group hover:bg-white/[0.04]"
               style={
                 active
-                  ? { background: 'rgba(24,128,58,0.18)', color: BRAND.accentGreen }
+                  ? { background: 'rgba(47,107,69,0.22)', color: BRAND.accentGreen }
                   : { color: 'rgba(255,255,255,0.5)' }
               }
             >

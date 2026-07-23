@@ -30,7 +30,7 @@ export function SortableWidget({ id, tickets, stats }: SortableWidgetProps) {
     <div
       ref={setNodeRef}
       style={style}
-      className="bg-white rounded-xl border border-slate-200 px-4 py-3.5 group/widget"
+      className="bg-white rounded-2xl border border-stone-200/80 px-4 py-4 group/widget shadow-[0_1px_2px_rgba(60,50,40,0.04)]"
     >
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-1.5 min-w-0">
@@ -39,11 +39,11 @@ export function SortableWidget({ id, tickets, stats }: SortableWidgetProps) {
             {...listeners}
             aria-label={`Drag to reorder ${def.title}`}
             title="Drag to reorder"
-            className="text-slate-300 hover:text-slate-600 cursor-grab active:cursor-grabbing opacity-40 group-hover/widget:opacity-100 transition-opacity -ml-1 rounded"
+            className="text-stone-300 hover:text-stone-600 cursor-grab active:cursor-grabbing opacity-40 group-hover/widget:opacity-100 transition-opacity -ml-1 rounded"
           >
             <Icon.Grip />
           </button>
-          <span className="text-xs text-slate-500 font-medium truncate">{def.title}</span>
+          <span className="text-[11px] text-stone-500 font-semibold uppercase tracking-wider truncate">{def.title}</span>
         </div>
         {widgetAccessory(id, { tickets, stats })}
       </div>

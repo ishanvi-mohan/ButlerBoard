@@ -1,9 +1,17 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap');
 @import 'tailwindcss';
 
 @theme {
   --font-sans: 'DM Sans', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'Hanken Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Butler brand tokens (mirrors meetbutler.ai) */
+  --color-cream: #F4F0E9;
+  --color-ink: #1C1A17;
+  --color-forest: #2F6B45;
+  --color-coral: #E2664B;
+  --color-navy: #141C24;
 }
 
 * {
@@ -15,16 +23,39 @@ html, body {
   padding: 0;
   overflow: hidden;
   height: 100%;
+  background: #F4F0E9;
+  color: #1C1A17;
+  -webkit-font-smoothing: antialiased;
 }
 
 #root {
   height: 100%;
 }
 
-/* Keyboard focus: a clear, on-brand ring for anything interactive. Mouse users
-   don't see it (":focus-visible"), so it stays clean while remaining accessible. */
+/* Chunky grotesk for headline-level type, tight tracking like the brand site. */
+h1 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Coral, letter-spaced, monospaced kicker — mirrors the site's section labels
+   ("HOW IT WORKS", "LIVE DEMO", "CLIENT VOICES"). */
+.eyebrow {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 10px;
+  font-weight: 500;
+  color: #C1553B;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Keyboard focus: a clear, on-brand forest ring for anything interactive. */
 :focus-visible {
-  outline: 2px solid #18803A;
+  outline: 2px solid #2F6B45;
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -34,38 +65,20 @@ button {
 }
 
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* Respect users who prefer reduced motion. */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
 }
 
-/* Thin custom scrollbars */
-::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.15);
-  border-radius: 10px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 0, 0, 0.25);
-}
+/* Thin warm scrollbars */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(60, 50, 40, 0.18); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(60, 50, 40, 0.3); }

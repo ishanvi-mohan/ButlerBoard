@@ -1,7 +1,8 @@
 // Reusable status / priority / SLA indicators — preserved from the Figma design.
 
 import { STATUS_CONFIG, PRIORITY_CONFIG } from '../lib/config'
-import type { Status, Priority } from '../lib/types'
+import { slaStatus } from '../lib/sla'
+import type { Status, Priority, Ticket } from '../lib/types'
 import { Icon } from './Icon'
 
 export function StatusBadge({ status }: { status: Status }) {
@@ -25,20 +26,23 @@ export function PriorityBadge({ priority }: { priority: Priority }) {
   )
 }
 
-export function SLAIndicator({ slaBreached, deadline }: { slaBreached: boolean; deadline: string }) {
-  if (slaBreached) {
-    return (
-      <span className="inline-flex items-center gap-1 text-red-600 text-xs font-medium">
-        <Icon.Warning />
-        Breached
-      </span>
-    )
-  }
-  const [, time] = deadline.split(' ')
+// Live SLA badge — computes status from priority + created time (see lib/sla),
+// so it reflects the deadline at the moment of viewing rather than a stored flag.
+export function SlaBadge({ ticket }: { ticket: Ticket }) {
+  const s = slaStatus(ticket)
+  if (s.bucket === 'not-tracked') return null
+  const tone =
+    s.bucket === 'breached'
+      ? 'text-red-700 bg-red-50'
+      : s.bucket === 'at-risk'
+        ? 'text-amber-700 bg-amber-50'
+        : 'text-emerald-700 bg-emerald-50'
   return (
-    <span className="inline-flex items-center gap-1 text-slate-400 text-xs">
-      <Icon.Clock />
-      {time}
+    <span
+      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium ${tone}`}
+    >
+      {s.bucket === 'breached' ? <Icon.Warning /> : <Icon.Clock />}
+      {s.label}
     </span>
   )
 }

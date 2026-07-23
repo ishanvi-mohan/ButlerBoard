@@ -16,7 +16,7 @@ export function Toaster() {
       {toasts.map((t) => (
         <div
           key={t.id}
-          className="flex items-start gap-2.5 bg-white border border-slate-200 rounded-xl shadow-lg px-3.5 py-3 animate-[fadeIn_0.15s_ease-out]"
+          className="flex items-start gap-2.5 bg-white border border-stone-200 rounded-xl shadow-lg px-3.5 py-3 animate-[fadeIn_0.15s_ease-out]"
         >
           <span
             className="mt-0.5 flex-shrink-0"
@@ -24,10 +24,10 @@ export function Toaster() {
           >
             {t.kind === 'success' ? <Icon.Check /> : <Icon.Info />}
           </span>
-          <p className="text-sm text-slate-700 leading-snug flex-1">{t.message}</p>
+          <p className="text-sm text-stone-700 leading-snug flex-1">{t.message}</p>
           <button
             onClick={() => dismiss(t.id)}
-            className="text-slate-400 hover:text-slate-700 transition-colors flex-shrink-0 mt-0.5"
+            className="text-stone-400 hover:text-stone-700 transition-colors flex-shrink-0 mt-0.5"
             aria-label="Dismiss notification"
           >
             <Icon.X />
