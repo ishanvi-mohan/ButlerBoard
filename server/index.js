@@ -105,6 +105,13 @@ app.get('/api/tickets/:id', (req, res) => {
   res.json(ticket)
 })
 
-app.listen(PORT, () => {
-  console.log(`[ButlerBoard] API running on http://localhost:${PORT}  (${tickets.length} tickets)`)
-})
+// Only start a listener when run directly (local dev / `npm run server`).
+// On Vercel the app is imported by api/[...path].js and invoked per-request,
+// so we must NOT call listen() there.
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  app.listen(PORT, () => {
+    console.log(`[ButlerBoard] API running on http://localhost:${PORT}  (${tickets.length} tickets)`)
+  })
+}
+
+export default app
