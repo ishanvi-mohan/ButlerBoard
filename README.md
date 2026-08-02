@@ -157,4 +157,4 @@ Both use an injectable clock (`now` argument) so the time-based logic is determi
 - **Real-time updates** (SSE/WebSocket) so the board reflects new tickets without a refresh.
 - **More tests**: the SLA and recurring logic are unit-tested (`npm test`); next I'd cover the filter/sort reducer and add component/interaction tests for the drag-and-drop and detail panel.
 - **Per-widget config** (e.g. choose which properties a widget covers) and a resizable grid.
-Widget
+instance
